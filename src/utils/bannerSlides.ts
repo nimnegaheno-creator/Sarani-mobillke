@@ -133,11 +133,12 @@ export function loadBannerSlides(products: Product[]): CustomBannerSlide[] {
   }
 }
 
-export function saveBannerSlides(slides: CustomBannerSlide[]): void {
+export function saveBannerSlides(slides: CustomBannerSlide[]): boolean {
   try {
     localStorage.setItem(BANNER_SLIDES_STORAGE_KEY, JSON.stringify(slides));
+    return true;
   } catch {
-    // Ignore storage quota errors
+    return false;
   }
 }
 

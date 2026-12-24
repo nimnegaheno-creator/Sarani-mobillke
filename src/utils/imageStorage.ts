@@ -180,6 +180,20 @@ export async function loadCustomImages(): Promise<Record<string, string>> {
   }
 }
 
+let persistRequested = false;
+
+async function requestPersistentStorage(): Promise<void> {
+  if (persistRequested) return;
+  persistRequested = true;
+  try {
+    if (typeof navigator !== 'undefined' && navigator.storage?.persist) {
+      await navigator.storage.persist();
+    }
+  } catch {
+    // Ignore unsupported or denied storage persist requests
+  }
+}
+
 export async function saveCustomImage(key: string, dataUrl: string): Promise<void> {
   if (!isRenderableImageSource(dataUrl)) {
     throw new Error('فرمت تصویر برای نمایش در سایت معتبر نیست (از JPG، PNG یا WebP استفاده کنید).');
@@ -195,6 +209,7 @@ export async function saveCustomImage(key: string, dataUrl: string): Promise<voi
       tx.onerror = () => reject(tx.error ?? new Error('ذخیره تصویر در حافظه مرورگر ناموفق بود'));
       tx.onabort = () => reject(tx.error ?? new Error('فضای ذخیره‌سازی مرورگر پر شده است'));
     });
+    void requestPersistentStorage();
     return;
   } catch (err) {
     idbError = err;

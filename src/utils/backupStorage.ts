@@ -1,6 +1,7 @@
 import { saveCustomImage } from './imageStorage';
 
 export const BACKUP_LOCAL_STORAGE_KEYS = [
+  'panatel_banner_slides_v4',
   'panatel_banner_slides_v1',
   'panatel_inline_content_v1',
   'panatel_store_settings_v2',

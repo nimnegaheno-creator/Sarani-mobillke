@@ -158,6 +158,7 @@ interface StoreManagementModalProps {
   onPrintRepairReceipt?: (ticket: RepairTicket) => void;
   onSaveStoreSettings?: (next: StoreSettings) => void;
   bannerSlides?: CustomBannerSlide[];
+  customImages?: Record<string, string>;
   onChangeBannerSlides?: (next: CustomBannerSlide[]) => void;
   onNotify?: (message: string) => void;
 }
@@ -399,6 +400,7 @@ export const StoreManagementModal: React.FC<StoreManagementModalProps> = ({
   onPrintRepairReceipt,
   onSaveStoreSettings,
   bannerSlides = [],
+  customImages = {},
   onChangeBannerSlides,
   onNotify,
 }) => {
@@ -2924,6 +2926,7 @@ export const StoreManagementModal: React.FC<StoreManagementModalProps> = ({
             <BannerSlidesManagerPanel
               slides={bannerSlides}
               products={products}
+              customImages={customImages}
               onChangeSlides={(next) => onChangeBannerSlides?.(next)}
               onNotify={onNotify}
             />

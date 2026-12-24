@@ -24,12 +24,12 @@ export interface MediaDimensionSpec {
 export const MEDIA_SPECS: Record<MediaKind, MediaDimensionSpec> = {
   sliderBanner: {
     kind: 'sliderBanner',
-    label: 'بنر اسلایدر اصلی (۵ اسلاید)',
-    short: '1600×900 · 16:9',
-    recommendedPx: '1600×900',
-    aspectRatio: '16:9 افقی استاندارد',
-    detail: 'بهترین ابعاد: 1600×900 پیکسل · نسبت 16:9 · سوژه اصلی در ۵۸٪ سمت چپ و فضای خلوت ۴۲٪ سمت راست برای تیتر و دکمه (WebP/JPG)',
-    maxDimension: 1600,
+    label: 'بنر اسلایدر اصلی پانورامایی (۵ اسلاید)',
+    short: '2170×725 · 2.99:1',
+    recommendedPx: '2170×725',
+    aspectRatio: '2.99:1 پانورامایی سرتاسری',
+    detail: 'بهترین ابعاد: 2170×725 پیکسل · نسبت دقیق 2.99:1 پانورامایی سرتاسری · نمایش کامل تمام‌کادر بدون متن و دکمه روی تصویر (WebP/JPG)',
+    maxDimension: 2170,
   },
   mobileBanner: {
     kind: 'mobileBanner',

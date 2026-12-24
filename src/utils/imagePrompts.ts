@@ -171,64 +171,59 @@ export function buildBannerImagePrompt({
     return `Wide minimalist mobile store banner featuring ${label}. Dimensions & Aspect Ratio: exact 3:1 horizontal format (1024×340 pixels). Scale & RTL Composition: subject cleanly framed inside the LEFT 42% with equal top/bottom padding; keep the RIGHT 56% uncluttered negative space aligned with RTL (right-to-left) Persian reading flow. Palette: #0D0F12 charcoal, #B07D4F warm oak, #EAB308 flat brand gold, #F7F6F2 bone white. ${RTL_MINIMAL_STANDARD}.`;
   }
 
-  // 5 Active Editorial Hero Slider Banners (16:9 / 1600×900 px) tailored to each slide's real conversion role
+  // 5 Active Panoramic Hero Slider Banners (2.99:1 / 2170×725 px) — clean full-bleed photography with no text overlay
   // Slide 1 — Identity & Trust (Main Showroom & Flagship Wall)
   if (key.includes('slide-banner-1') || slideIndex === 0) {
     return [
-      'Hero Slider 1 — Identity & Trust: Architectural wide-angle editorial photograph of a luxury real two-story mobile showroom main hall and flagship display wall',
-      'Purpose: builds immediate buyer confidence for purchasing phones, speakers, and accessories from a real physical store (supports primary CTA "مشاهده پرفروش‌ها")',
-      'Dimensions & Aspect Ratio: exact 16:9 widescreen format (1600×900 pixels, sRGB)',
-      'Subject & Palette: warm oak wood wall panels (#B07D4F), polished bone-white travertine floor (#F7F6F2), illuminated glass cabinets holding speakers and neat phone accessories positioned clearly in the LEFT 58% of the frame, subtle warm matte gold indirect cove lighting (#D4B483 / #EAB308)',
-      'RTL Safe Zone & Composition: keep the RIGHT 42% slightly darker (#0D0F12 mood) and completely uncluttered with NO bright highlights, shelves, or busy detail so Persian white headline text and flat yellow CTA button (#EAB308 with #111318 text) achieve maximum contrast',
-      `Camera & Style: Leica 24mm f/2.8 architectural photography, calm luxury retail atmosphere, no people, ${RTL_MINIMAL_STANDARD}.`,
+      'Hero Slider 1 — Panoramic Identity & Trust Banner: Ultra-wide architectural editorial photograph of a luxury real two-story mobile showroom main hall and flagship display wall',
+      'Dimensions & Aspect Ratio: exact panoramic 2.99:1 ultra-wide format (2170×725 pixels, sRGB)',
+      'Composition: edge-to-edge full-bleed panoramic storefront view with NO blank half and NO reserved text box; warm oak wood wall panels (#B07D4F), polished bone-white travertine floor (#F7F6F2), illuminated glass cabinets displaying speakers and colorful phone cases spanning gracefully across the horizontal frame',
+      'Palette & Lighting: calm bone white, warm oak, subtle champagne cove lighting (#D4B483 / #EAB308), diffused daylight balanced with warm interior glow, no people',
+      `Camera & Style: Leica 18mm rectilinear architectural panorama, crisp straight verticals, ${RTL_MINIMAL_STANDARD}.`,
     ].join('. ');
   }
 
   // Slide 2 — High-Margin Engine (Glass Speaker Cabinet, Partybox & FEIYIPU Trolley)
   if (key.includes('slide-banner-2') || slideIndex === 1) {
     return [
-      'Hero Slider 2 — Profit-Engine Audio Banner: High-end commercial interior photograph of an illuminated glass display cabinet showcasing Bluetooth partybox speakers, rolling trolley karaoke speakers (FEIYIPU style), and portable matte black wireless speakers',
-      'Purpose: highlights flagship high-margin speakers & audio collection (supports CTA "خرید اسپیکر و صوتی")',
-      'Dimensions & Aspect Ratio: exact 16:9 widescreen format (1600×900 pixels, sRGB)',
-      'Subject & Palette: speaker glass cabinet positioned strictly in the LEFT 58% with warm oak shelf trims (#B07D4F), matte black/charcoal speaker bodies (#15181F), and controlled electric cobalt blue LED woofer rings (#1D4ED8) glowing crisply without neon haze',
-      'RTL Safe Zone & Composition: keep the RIGHT 42% pure dark charcoal matte wall/negative space (#0D0F12) with zero visual clutter for crisp white headline, soft cobalt kicker (#60A5FA), and flat yellow CTA button (#EAB308)',
-      `Camera & Style: dramatic clean commercial studio lighting, sharp metallic and acoustic mesh detail, no people, ${RTL_MINIMAL_STANDARD}.`,
+      'Hero Slider 2 — Panoramic Audio & Speakers Banner: Ultra-wide commercial interior photograph of an expansive illuminated glass display wall showcasing Bluetooth partybox speakers, rolling trolley karaoke speakers (FEIYIPU style), and portable matte black wireless speakers',
+      'Dimensions & Aspect Ratio: exact panoramic 2.99:1 ultra-wide format (2170×725 pixels, sRGB)',
+      'Composition: edge-to-edge full-bleed panoramic row of speakers filling the entire horizontal frame evenly with clean architectural symmetry and NO blank side box',
+      'Palette & Lighting: warm oak shelf trims (#B07D4F), matte charcoal speaker cabinets (#0D0F12 / #15181F), and controlled electric cobalt blue LED woofer rings (#1D4ED8) glowing crisply without neon haze, no people',
+      `Camera & Style: dramatic clean commercial wide panorama, sharp metallic and acoustic mesh detail, ${RTL_MINIMAL_STANDARD}.`,
     ].join('. ');
   }
 
   // Slide 3 — Daily Repeat Orders (Colorful Silicone Cases, MagSafe, Fast Chargers & Glass)
   if (key.includes('slide-banner-3') || slideIndex === 2) {
     return [
-      'Hero Slider 3 — Daily High-Frequency Accessories Banner: Minimalist commercial retail photograph of a sleek warm oak wood display counter neatly arranged with rows of matte silicone smartphone cases (sage jade, navy, sand, mustard, burgundy), clear MagSafe cases, braided USB-C fast charging cables, compact GaN wall chargers, and tempered glass screen protectors',
-      'Purpose: drives daily repeat accessory orders (supports CTA "تکمیل لوازم جانبی گوشی")',
-      'Dimensions & Aspect Ratio: exact 16:9 widescreen format (1600×900 pixels, sRGB)',
-      'Subject & Palette: all cases, chargers, and cables cleanly arranged strictly in the LEFT 60% on warm oak wood (#B07D4F) with soft natural diffused daylight and crisp grounding shadows',
-      'RTL Safe Zone & Composition: keep the RIGHT 40% completely open, smooth, seamless warm champagne beige stone surface (#EFE6D5) with ZERO seam line and zero objects so dark charcoal ink typography (#111318) and flat yellow CTA button (#EAB308) read effortlessly',
-      `Camera & Style: crisp commercial editorial daylight photography, tactile silicone and braided fabric detail, no people, ${RTL_MINIMAL_STANDARD}.`,
+      'Hero Slider 3 — Panoramic Everyday Accessories Banner: Ultra-wide minimalist commercial photograph of a long warm oak wood display counter neatly arrayed edge-to-edge with rows of matte silicone smartphone cases (sage jade, navy, sand, mustard, burgundy), clear MagSafe cases, braided USB-C fast charging cables, compact GaN wall chargers, and tempered glass protectors',
+      'Dimensions & Aspect Ratio: exact panoramic 2.99:1 ultra-wide format (2170×725 pixels, sRGB)',
+      'Composition: seamless full-bleed panoramic horizontal counter spanning smoothly from left edge to right edge with ZERO vertical seam and NO empty slab',
+      'Palette & Lighting: warm oak wood (#B07D4F), champagne beige ambient wall (#EFE6D5), bone white daylight falloff (#F7F6F2), crisp soft grounding shadows, no people',
+      `Camera & Style: crisp commercial editorial daylight panorama, tactile silicone and braided fabric detail, ${RTL_MINIMAL_STANDARD}.`,
     ].join('. ');
   }
 
   // Slide 4 — Storefront Signature Differentiator (Ring-Lights, Tripods, Holders & Vlogging)
   if (key.includes('slide-banner-4') || slideIndex === 3) {
     return [
-      'Hero Slider 4 — Signature Vlogging & Content Creator Showcase: Editorial commercial photograph of illuminated circular LED ring lights on sleek matte black tripods, smartphone clamp holders, compact wireless lavalier microphones, and handheld gimbals neatly arranged on warm travertine pedestals',
-      'Purpose: spotlights the store’s standout content-creation assortment (supports CTA "تجهیزات تولید محتوا")',
-      'Dimensions & Aspect Ratio: exact 16:9 widescreen format (1600×900 pixels, sRGB)',
-      'Subject & Palette: place the glowing warm-white ring lights, tripod, gimbal, and mic kit cleanly inside the LEFT 58% with soft golden-beige ambient backlight (#D4B483) and crisp matte black hardware textures',
-      'RTL Safe Zone & Composition: keep the RIGHT 42% uncluttered deep charcoal matte studio background (#0D0F12) for crisp white headline text and flat brand gold CTA button (#EAB308 with #111318 ink)',
-      `Camera & Style: clean commercial studio editorial photography, sharp optical clarity, realistic light falloff, no people, ${RTL_MINIMAL_STANDARD}.`,
+      'Hero Slider 4 — Panoramic Vlogging & Content Creator Banner: Ultra-wide editorial commercial photograph of a full-width studio showcase featuring illuminated circular LED ring lights on sleek matte black tripods, smartphone clamp holders, compact wireless lavalier microphones, and handheld gimbals neatly spaced across warm travertine pedestals',
+      'Dimensions & Aspect Ratio: exact panoramic 2.99:1 ultra-wide format (2170×725 pixels, sRGB)',
+      'Composition: balanced full-bleed panoramic horizontal layout spanning gracefully across the entire ultra-wide frame with generous breathing room and NO empty half',
+      'Palette & Lighting: deep matte charcoal backdrop (#0D0F12), warm-white LED ring glow, soft golden-beige ambient accent (#D4B483), crisp matte black creator hardware, no people',
+      `Camera & Style: clean commercial studio editorial panorama, sharp optical clarity, ${RTL_MINIMAL_STANDARD}.`,
     ].join('. ');
   }
 
   // Slide 5 — Service Authority on Dark Canvas (Glowing Yellow Stairs & Specialized Repair Lab)
   if (key.includes('slide-banner-5') || slideIndex === 4) {
     return [
-      'Hero Slider 5 — Specialized Mobile Repair Service Banner (Dark Theme): Dramatic architectural wide-angle photograph of a luxury dark charcoal black marble staircase accented with crisp glowing flat mustard-yellow LED strip lights (#EAB308) under each step riser, brushed matte brass handrails, and a sleek glass balustrade leading up to an illuminated high-tech smartphone repair lab visible through glass on the upper floor',
-      'Purpose: converts visitors needing guaranteed, fast smartphone repair (supports CTA "ثبت درخواست تعمیر")',
-      'Dimensions & Aspect Ratio: exact 16:9 widescreen format (1600×900 pixels, sRGB)',
-      'Subject & Palette: staircase and glass repair lab positioned strictly in the LEFT 58% of the frame, obsidian charcoal marble (#0D0F12 / #15181F) paired with warm flat yellow LED risers (#EAB308) and subtle champagne lab glow (#EFE6D5)',
-      'RTL Safe Zone & Composition: keep the RIGHT 42% solid, smooth, pitch-clean dark charcoal wall (#0D0F12) completely free of reflections, signage, or text so white Persian headline, gold kicker (#EAB308), and flat yellow CTA button stand out with sharp WCAG contrast',
-      `Camera & Style: dramatic architectural wide-angle photography, zero signage or wall lettering, no people, ${RTL_MINIMAL_STANDARD}.`,
+      'Hero Slider 5 — Panoramic Specialized Mobile Repair Banner (Dark Theme): Ultra-wide architectural photograph of a luxury dark charcoal black marble staircase accented with crisp glowing flat mustard-yellow LED strip lights (#EAB308) under each step riser, brushed matte brass handrails, and a panoramic glass-walled high-tech smartphone repair lab visible on the upper floor',
+      'Dimensions & Aspect Ratio: exact panoramic 2.99:1 ultra-wide format (2170×725 pixels, sRGB)',
+      'Composition: edge-to-edge full-bleed architectural panorama showing both the illuminated staircase and the spotless glass repair benches cleanly across the wide frame with zero signage or wall lettering',
+      'Palette & Lighting: obsidian charcoal marble (#0D0F12 / #15181F), warm flat yellow LED risers (#EAB308), subtle champagne lab glow (#EFE6D5), crisp architectural reflections, no people',
+      `Camera & Style: dramatic rectilinear ultra-wide architectural panorama, zero signage or lettering, ${RTL_MINIMAL_STANDARD}.`,
     ].join('. ');
   }
 
@@ -238,9 +233,9 @@ export function buildBannerImagePrompt({
       : 'modern minimalist mobile, audio & repair showroom atmosphere';
 
   return [
-    `Hero Slider Banner featuring ${cleanTheme}`,
-    'Dimensions & Aspect Ratio: exact 16:9 widescreen format (1600×900 pixels, sRGB)',
-    'Scale & RTL Composition: keep hero subjects strictly in the LEFT 58% of the frame; reserve the RIGHT 42% as calm uncluttered negative space (#0D0F12 or #EFE6D5) for high-contrast RTL Persian headlines and a flat brand gold CTA button (#EAB308 with #111318 text)',
+    `Panoramic Full-Width Hero Slider Banner featuring ${cleanTheme}`,
+    'Dimensions & Aspect Ratio: exact panoramic 2.99:1 ultra-wide format (2170×725 pixels, sRGB)',
+    'Composition: clean edge-to-edge full-bleed panoramic layout spanning evenly across the entire horizontal frame with zero reserved text box, zero text overlays, and zero clutter',
     'Palette & Mood: PANATEL 60-30-10 palette — charcoal (#0D0F12), warm bone (#F7F6F2), oak wood (#B07D4F), flat gold (#EAB308), restrained cobalt blue (#1D4ED8), zero neon orange',
     `${RTL_MINIMAL_STANDARD}.`,
   ].join('. ');

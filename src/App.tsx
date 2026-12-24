@@ -303,6 +303,43 @@ function StoreApp() {
     };
   }, []);
 
+  // Automatically migrate any base64 slide images stored inside localStorage into IndexedDB
+  // so localStorage never overflows and silently drops saved banners.
+  useEffect(() => {
+    const legacySlides = bannerSlides.filter(
+      (s) => typeof s.imageSource === 'string' && s.imageSource.startsWith('data:image/')
+    );
+    if (legacySlides.length === 0) return;
+
+    let cancelled = false;
+    (async () => {
+      const migrated: Record<string, string> = {};
+      for (const slide of legacySlides) {
+        const key = `banner-slide-${slide.id}`;
+        try {
+          await saveCustomImage(key, slide.imageSource);
+          migrated[key] = slide.imageSource;
+        } catch {
+          // Leave untouched if IndexedDB write fails
+        }
+      }
+      if (cancelled || Object.keys(migrated).length === 0) return;
+      setCustomImages((prev) => ({ ...prev, ...migrated }));
+      setBannerSlides((prev) => {
+        const cleaned = prev.map((s) => {
+          const key = `banner-slide-${s.id}`;
+          return migrated[key] ? { ...s, imageSource: 'showroomGround' } : s;
+        });
+        saveBannerSlides(cleaned);
+        return cleaned;
+      });
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [bannerSlides]);
+
   const showToast = (message: string) => {
     const id = Date.now();
     setToast({ id, message });
@@ -1623,9 +1660,62 @@ function StoreApp() {
           onPrintRepairReceipt={(ticket) => setActiveRepairReceipt(ticket)}
           onSaveStoreSettings={handleSaveStoreSettings}
           bannerSlides={bannerSlides}
-          onChangeBannerSlides={(next) => {
-            setBannerSlides(next);
-            saveBannerSlides(next);
+          customImages={customImages}
+          onChangeBannerSlides={async (next) => {
+            const cleaned: CustomBannerSlide[] = [];
+            const savedImages: Record<string, string> = {};
+            const removedImageKeys: string[] = [];
+
+            for (const slide of next) {
+              const key = `banner-slide-${slide.id}`;
+              if (slide.imageSource.startsWith('data:image/')) {
+                try {
+                  await saveCustomImage(key, slide.imageSource);
+                  savedImages[key] = slide.imageSource;
+                  const prevSlide = bannerSlides.find((p) => p.id === slide.id);
+                  const fallbackSource =
+                    prevSlide && !prevSlide.imageSource.startsWith('data:image/')
+                      ? prevSlide.imageSource
+                      : 'showroomGround';
+                  cleaned.push({ ...slide, imageSource: fallbackSource });
+                } catch (err) {
+                  showToast(
+                    err instanceof Error
+                      ? err.message
+                      : 'ذخیره تصویر بنر در حافظه مرورگر ناموفق بود'
+                  );
+                  cleaned.push(slide);
+                }
+              } else {
+                const prevSlide = bannerSlides.find((p) => p.id === slide.id);
+                if (
+                  prevSlide &&
+                  prevSlide.imageSource !== slide.imageSource &&
+                  customImages[key]
+                ) {
+                  removedImageKeys.push(key);
+                }
+                cleaned.push(slide);
+              }
+            }
+
+            if (Object.keys(savedImages).length > 0 || removedImageKeys.length > 0) {
+              for (const k of removedImageKeys) {
+                await deleteCustomImage(k);
+              }
+              setCustomImages((prev) => {
+                const updated = { ...prev, ...savedImages };
+                for (const k of removedImageKeys) {
+                  delete updated[k];
+                }
+                return updated;
+              });
+            }
+
+            setBannerSlides(cleaned);
+            if (!saveBannerSlides(cleaned)) {
+              showToast('هشدار: فضای ذخیره‌سازی مرورگر پر شده و تغییرات اسلاید کامل ذخیره نشد');
+            }
           }}
           onNotify={showToast}
         />

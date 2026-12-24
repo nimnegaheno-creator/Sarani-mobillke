@@ -27,6 +27,7 @@ import { toPersianDigits } from '../utils/formatters';
 interface BannerSlidesManagerPanelProps {
   slides: CustomBannerSlide[];
   products: Product[];
+  customImages?: Record<string, string>;
   onChangeSlides: (nextSlides: CustomBannerSlide[]) => void;
   onNotify?: (message: string) => void;
 }
@@ -50,6 +51,7 @@ const EMPTY_DRAFT: Omit<CustomBannerSlide, 'id'> = {
 export const BannerSlidesManagerPanel: React.FC<BannerSlidesManagerPanelProps> = ({
   slides,
   products,
+  customImages = {},
   onChangeSlides,
   onNotify,
 }) => {
@@ -79,7 +81,7 @@ export const BannerSlidesManagerPanel: React.FC<BannerSlidesManagerPanelProps> =
       target: slide.target,
       secondaryTarget: slide.secondaryTarget ?? 'discounts',
       targetProductId: slide.targetProductId,
-      imageSource: slide.imageSource,
+      imageSource: customImages[`banner-slide-${slide.id}`] ?? slide.imageSource,
       showBrandRow: Boolean(slide.showBrandRow),
       subtitleLine2: slide.subtitleLine2 ?? '',
     });
@@ -165,7 +167,7 @@ export const BannerSlidesManagerPanel: React.FC<BannerSlidesManagerPanelProps> =
     if (!file) return;
     try {
       setIsUploading(true);
-      const result = await optimizeImageFile(file, 1645);
+      const result = await optimizeImageFile(file, 2170);
       setDraft((prev) => ({ ...prev, imageSource: result }));
       onNotify?.('تصویر اسلاید برای سایت بهینه و آماده ذخیره شد');
     } catch (err) {
@@ -547,9 +549,9 @@ export const BannerSlidesManagerPanel: React.FC<BannerSlidesManagerPanelProps> =
                 {toPersianDigits(index + 1)}
               </span>
 
-              <div className="w-24 h-14 rounded-xl overflow-hidden bg-slate-900 shrink-0 border border-slate-200/60 dark:border-slate-700">
+              <div className="w-28 aspect-[2170/725] rounded-xl overflow-hidden bg-slate-900 shrink-0 border border-slate-200/60 dark:border-slate-700">
                 <img
-                  src={resolveBannerSlideImage(slide.imageSource)}
+                  src={customImages[`banner-slide-${slide.id}`] ?? resolveBannerSlideImage(slide.imageSource)}
                   alt={slide.title}
                   className="w-full h-full object-cover"
                 />

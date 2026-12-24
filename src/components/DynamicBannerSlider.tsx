@@ -41,13 +41,13 @@ function getSlidePresentation(slide: CustomBannerSlide): {
       return {
         rootBg: 'bg-[#0D0F12]',
         imgLayoutClass: 'inset-0 w-full h-full',
-        imgObjectClass: 'object-cover object-center',
+        imgObjectClass: 'object-cover object-[42%_50%]',
       };
     case 'oak':
       return {
         rootBg: 'bg-[#EFE6D5] dark:bg-[#15181F]',
         imgLayoutClass: 'inset-0 w-full h-full',
-        imgObjectClass: 'object-cover object-left',
+        imgObjectClass: 'object-cover object-[18%_52%]',
         edgeMaskClass:
           'bg-[linear-gradient(to_left,#ECE6DA_0%,#ECE6DA_32%,transparent_39%)] dark:bg-[linear-gradient(to_left,#15181F_0%,#15181F_32%,transparent_39%)]',
       };
@@ -55,7 +55,7 @@ function getSlidePresentation(slide: CustomBannerSlide): {
       return {
         rootBg: 'bg-[#0D0F12]',
         imgLayoutClass: 'inset-0 w-full h-full',
-        imgObjectClass: 'object-cover object-left',
+        imgObjectClass: 'object-cover object-[18%_52%]',
         // Masks the stray lettering baked into the rightmost ~20% of the default stairs photo
         edgeMaskClass:
           'bg-gradient-to-l from-[#0D0F12] from-[20%] via-[#0D0F12]/90 via-[25%] to-transparent',
@@ -64,7 +64,7 @@ function getSlidePresentation(slide: CustomBannerSlide): {
       return {
         rootBg: 'bg-[#0D0F12]',
         imgLayoutClass: 'inset-0 w-full h-full',
-        imgObjectClass: 'object-cover object-center',
+        imgObjectClass: 'object-cover object-[50%_54%]',
       };
   }
 }
@@ -253,7 +253,7 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
   return (
     <section
       aria-label="اسلایدر اصلی فروشگاه"
-      className="pt-0 sm:pt-4 pb-2"
+      className="w-full pt-0 sm:pt-4 pb-2"
     >
       <div className="max-w-[1280px] mx-auto px-0 sm:px-6">
         <div
@@ -268,7 +268,7 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           onTouchCancel={handleTouchCancel}
-          className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[320px] md:h-[380px] lg:h-[440px] rounded-none sm:rounded-3xl overflow-hidden bg-[#0D0F12] border-b sm:border border-[#E5E1D8] dark:border-[#262B36] shadow-none sm:shadow-[0_12px_36px_-18px_rgba(17,19,24,0.32)] select-none touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] focus-visible:ring-offset-2"
+          className="relative w-full aspect-[2170/725] rounded-none sm:rounded-2xl lg:rounded-3xl overflow-hidden bg-[#0D0F12] border-b sm:border border-[#E5E1D8] dark:border-[#262B36] shadow-none sm:shadow-[0_10px_30px_-18px_rgba(17,19,24,0.28)] select-none touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] focus-visible:ring-offset-2"
         >
           {/* LTR horizontal flex track prevents RTL scroll/transform inversions */}
           <div
@@ -318,9 +318,9 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
                       className={`w-full h-full ${
                         hasCustomSlideImage
                           ? 'object-cover object-center'
-                          : style.imgObjectClass
-                      } transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                        isActive && !prefersReducedMotion ? 'scale-100' : 'scale-[1.03]'
+                          : `${style.imgObjectClass} transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                              isActive && !prefersReducedMotion ? 'scale-100' : 'scale-[1.03]'
+                            }`
                       }`}
                     />
                   </div>
@@ -347,7 +347,7 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
                         slideIndex: index,
                       })}
                       itemLabel={`اسلاید ${toPersianDigits(index + 1)} (${slide.badgeText || slide.title})`}
-                      onImport={() => onImportImage(slideImageKey, `اسلاید ${toPersianDigits(index + 1)}`, 1600)}
+                      onImport={() => onImportImage(slideImageKey, `اسلاید ${toPersianDigits(index + 1)}`, 2170)}
                       onCopied={onCopyName}
                       hasCustomImage={hasCustomSlideImage}
                       onReset={
@@ -367,10 +367,10 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
 
           {/* Bottom Navigation Controls */}
           {totalSlides > 1 && (
-            <div className="absolute bottom-3.5 sm:bottom-4 inset-x-4 sm:inset-x-9 z-20 flex items-center justify-between gap-3 pointer-events-none">
+            <div className="absolute bottom-2 sm:bottom-4 inset-x-2.5 sm:inset-x-6 lg:inset-x-10 z-20 flex items-center justify-between gap-2 pointer-events-none">
               {/* Slide Dots */}
               <div
-                className="flex items-center gap-1.5 pointer-events-auto rounded-full bg-[#0D0F12]/60 backdrop-blur-md px-2.5 py-1.5 border border-white/15"
+                className="flex items-center gap-1 sm:gap-1.5 pointer-events-auto rounded-full bg-[#0D0F12]/60 backdrop-blur-md px-2 py-1 sm:px-2.5 sm:py-1.5 border border-white/15"
                 role="tablist"
                 aria-label="انتخاب اسلاید"
               >
@@ -388,7 +388,7 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
                         goToSlide(idx, 'manual');
                       }}
                       className={`cursor-pointer h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] ${
-                        active ? 'w-7 bg-[#EAB308]' : 'w-2 bg-white/45 hover:bg-white/80'
+                        active ? 'w-5 sm:w-7 bg-[#EAB308]' : 'w-1.5 sm:w-2 bg-white/45 hover:bg-white/80'
                       }`}
                     />
                   );
@@ -396,7 +396,7 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
               </div>
 
               {/* Prev / Next / Pause Buttons */}
-              <div className="flex items-center gap-1.5 pointer-events-auto">
+              <div className="flex items-center gap-1 sm:gap-1.5 pointer-events-auto">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -415,9 +415,9 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
                     handlePrev();
                   }}
                   aria-label="اسلاید قبلی"
-                  className="cursor-pointer w-9 h-9 rounded-full bg-[#0D0F12]/60 hover:bg-[#0D0F12]/85 backdrop-blur-md text-white border border-white/15 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]"
+                  className="cursor-pointer w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#0D0F12]/60 hover:bg-[#0D0F12]/85 backdrop-blur-md text-white border border-white/15 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
                 <button
                   type="button"
@@ -426,9 +426,9 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
                     handleNext();
                   }}
                   aria-label="اسلاید بعدی"
-                  className="cursor-pointer w-9 h-9 rounded-full bg-[#0D0F12]/60 hover:bg-[#0D0F12]/85 backdrop-blur-md text-white border border-white/15 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]"
+                  className="cursor-pointer w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#0D0F12]/60 hover:bg-[#0D0F12]/85 backdrop-blur-md text-white border border-white/15 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
               </div>
             </div>
