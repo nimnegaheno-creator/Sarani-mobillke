@@ -1,0 +1,6 @@
+{
+  "name": "سارانی استور",
+  "description": "فروش تخصصی گوشی موبایل، تبلت، اسپیکر، تجهیزات صوتی و لوازم جانبی اورجینال همراه با بخش کالاهای کارکرده تست‌شده",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
