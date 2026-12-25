@@ -6,12 +6,23 @@ import jblHeadphonesImg from '../assets/images/audio_jbl_headphones_179738873135
 import usedCertifiedImg from '../assets/images/used_certified_iphone_1797388731996.jpg';
 import casesChargersImg from '../assets/images/promo_cases_chargers_1797388731167.jpg';
 import contentCreatorImg from '../assets/images/content_creator_gear_1797388732688.jpg';
-import showroomGroundImg from '../assets/images/panatel_showroom_clean_1797785092025.jpg';
+import heroSlide1BrandImg from '../assets/images/panatel_hero_1_brand_1798195950261.jpg';
+import heroSlide2SpeakersImg from '../assets/images/panatel_hero_2_speakers_1798195951776.jpg';
+import heroSlide3CasesImg from '../assets/images/panatel_hero_3_cases_1798195952106.jpg';
+import heroSlide4CreatorImg from '../assets/images/panatel_hero_4_creator_1798195952851.jpg';
+import heroSlide5RepairImg from '../assets/images/panatel_hero_5_repair_1798195953310.jpg';
+const showroomGroundImg = heroSlide1BrandImg;
 import showroomFloor2Img from '../assets/images/panatel_floor2_service_1797785075643.jpg';
-import slideSpeakersImg from '../assets/images/panatel_slide_speakers_1798074029018.jpg';
-import slideCasesImg from '../assets/images/panatel_slide_cases_1798074029798.jpg';
-import slideRinglightsImg from '../assets/images/panatel_slide_ringlights_1798074030738.jpg';
-import slideStairsImg from '../assets/images/panatel_slide_stairs_1798074030751.jpg';
+const slideSpeakersImg = heroSlide2SpeakersImg;
+const slideCasesImg = heroSlide3CasesImg;
+const slideRinglightsImg = heroSlide4CreatorImg;
+const slideStairsImg = heroSlide5RepairImg;
+import prodIphone16ProImg from '../assets/images/prod_iphone_16_pro_1798186098302.jpg';
+import prodNdrPartyboxImg from '../assets/images/prod_ndr_partybox_1798186099471.jpg';
+import prodJblHeadphonesImg from '../assets/images/prod_jbl_headphones_1798186101229.jpg';
+import prodIphoneMagsafeCaseImg from '../assets/images/prod_iphone_magsafe_case_1798186101516.jpg';
+import prodSamsung45wChargerImg from '../assets/images/prod_samsung_45w_charger_1798186102885.jpg';
+import prodRingLightTripodImg from '../assets/images/prod_ring_light_tripod_1798186103045.jpg';
 
 export const BUNDLED_IMAGES = {
   heroFlagship: heroFlagshipImg,
@@ -28,6 +39,12 @@ export const BUNDLED_IMAGES = {
   slideCases: slideCasesImg,
   slideRinglights: slideRinglightsImg,
   slideStairs: slideStairsImg,
+  prodIphone16Pro: prodIphone16ProImg,
+  prodNdrPartybox: prodNdrPartyboxImg,
+  prodJblHeadphones: prodJblHeadphonesImg,
+  prodIphoneMagsafeCase: prodIphoneMagsafeCaseImg,
+  prodSamsung45wCharger: prodSamsung45wChargerImg,
+  prodRingLightTripod: prodRingLightTripodImg,
 } as const;
 
 export type BundledImageKey = keyof typeof BUNDLED_IMAGES;

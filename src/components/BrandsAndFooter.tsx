@@ -3,7 +3,7 @@ import { Award, BarChart3, CheckCircle2, Clock, Instagram, Layers, MapPin, Messa
 import { CATEGORIES, CategoryId, SHOWCASE_BRANDS } from '../data/storeData';
 import { DEFAULT_STORE_SETTINGS, StoreSettings, buildWhatsAppUrl } from '../utils/storeSettings';
 import { EditableText, useSiteContent } from './InlineTextEditor';
-import { EditableIcon, useMediaImport } from './MediaImportContext';
+import { EditableIcon } from './MediaImportContext';
 
 interface BrandsAndFooterProps {
   settings?: StoreSettings;
@@ -25,7 +25,6 @@ export const BrandsAndFooter: React.FC<BrandsAndFooterProps> = ({
   onOpenStoreManagement,
 }) => {
   const { isEditMode, toggleEditMode } = useSiteContent();
-  const { isMediaImportMode, toggleMediaImportMode, onOpenImageManager } = useMediaImport();
 
   return (
     <>
@@ -295,26 +294,6 @@ export const BrandsAndFooter: React.FC<BrandsAndFooterProps> = ({
                 <Pencil className="w-3.5 h-3.5" />
                 <span>{isEditMode ? 'اتمام ویرایش زنده متن‌ها' : 'ویرایش زنده متن‌ها'}</span>
               </button>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={toggleMediaImportMode}
-                  className={`py-2 px-2 rounded-xl text-[11px] font-bold transition-colors border ${
-                    isMediaImportMode
-                      ? 'bg-[#B07D4F] border-[#B07D4F] text-white'
-                      : 'bg-[#F7F6F2] dark:bg-[#0D0F12] border-[#E5E1D8] dark:border-[#262B36] text-[#6E7785] dark:text-[#9CA3AF]'
-                  }`}
-                >
-                  {isMediaImportMode ? 'ایمپورت آیکون فعال' : 'نمایش ابزار ایمپورت'}
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenImageManager}
-                  className="py-2 px-2 rounded-xl bg-[#F7F6F2] dark:bg-[#0D0F12] hover:bg-[#EFE6D5] dark:hover:bg-[#1E222B] border border-[#E5E1D8] dark:border-[#262B36] text-[11px] font-bold text-[#111318] dark:text-[#F4F3EF] transition-colors"
-                >
-                  مدیریت تصاویر و ابعاد
-                </button>
-              </div>
               <button
                 type="button"
                 onClick={onOpenStoreManagement}

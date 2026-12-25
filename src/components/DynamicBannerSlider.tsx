@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Pause,
@@ -32,39 +33,66 @@ interface DynamicBannerSliderProps {
 
 function getSlidePresentation(slide: CustomBannerSlide): {
   rootBg: string;
-  imgLayoutClass: string;
   imgObjectClass: string;
-  edgeMaskClass?: string;
+  panelScrimClass: string;
+  customScrimClass: string;
+  badgeClass: string;
+  titleClass: string;
+  subtitleClass: string;
+  controlsClass: string;
 } {
   switch (slide.theme) {
     case 'cobalt':
       return {
         rootBg: 'bg-[#0D0F12]',
-        imgLayoutClass: 'inset-0 w-full h-full',
-        imgObjectClass: 'object-cover object-[42%_50%]',
+        imgObjectClass: 'object-cover object-left',
+        panelScrimClass:
+          'bg-[linear-gradient(to_left,#0E1216_0%,#0E1216_44%,rgba(14,18,22,0.92)_49%,transparent_58%)]',
+        customScrimClass:
+          'bg-gradient-to-l from-[#0D0F12]/90 via-[#0D0F12]/55 to-transparent',
+        badgeClass: 'text-[#60A5FA]',
+        titleClass: 'text-white',
+        subtitleClass: 'text-[#CBD5E1]',
+        controlsClass: 'bg-[#0D0F12]/60 text-white border-white/15',
       };
     case 'oak':
       return {
-        rootBg: 'bg-[#EFE6D5] dark:bg-[#15181F]',
-        imgLayoutClass: 'inset-0 w-full h-full',
-        imgObjectClass: 'object-cover object-[18%_52%]',
-        edgeMaskClass:
-          'bg-[linear-gradient(to_left,#ECE6DA_0%,#ECE6DA_32%,transparent_39%)] dark:bg-[linear-gradient(to_left,#15181F_0%,#15181F_32%,transparent_39%)]',
+        rootBg: 'bg-[#EFE6D5]',
+        imgObjectClass: 'object-cover object-left',
+        panelScrimClass:
+          'bg-[linear-gradient(to_left,#EFE6D5_0%,#EFE6D5_45%,rgba(239,230,213,0.9)_50%,transparent_59%)]',
+        customScrimClass:
+          'bg-gradient-to-l from-[#EFE6D5]/95 via-[#EFE6D5]/75 to-transparent',
+        badgeClass: 'text-[#B07D4F]',
+        titleClass: 'text-[#111318]',
+        subtitleClass: 'text-[#4B5563]',
+        controlsClass: 'bg-[#111318]/12 text-[#111318] border-[#111318]/15',
       };
     case 'stairs':
       return {
         rootBg: 'bg-[#0D0F12]',
-        imgLayoutClass: 'inset-0 w-full h-full',
-        imgObjectClass: 'object-cover object-[18%_52%]',
-        // Masks the stray lettering baked into the rightmost ~20% of the default stairs photo
-        edgeMaskClass:
-          'bg-gradient-to-l from-[#0D0F12] from-[20%] via-[#0D0F12]/90 via-[25%] to-transparent',
+        imgObjectClass: 'object-cover object-left',
+        panelScrimClass:
+          'bg-[linear-gradient(to_left,#0D0F12_0%,#0D0F12_45%,rgba(13,15,18,0.92)_50%,transparent_58%)]',
+        customScrimClass:
+          'bg-gradient-to-l from-[#0D0F12]/92 via-[#0D0F12]/55 to-transparent',
+        badgeClass: 'text-[#EAB308]',
+        titleClass: 'text-white',
+        subtitleClass: 'text-[#D1D5DB]',
+        controlsClass: 'bg-[#0D0F12]/60 text-white border-white/15',
       };
     default:
       return {
         rootBg: 'bg-[#0D0F12]',
-        imgLayoutClass: 'inset-0 w-full h-full',
-        imgObjectClass: 'object-cover object-[50%_54%]',
+        imgObjectClass: 'object-cover object-left',
+        panelScrimClass:
+          'bg-[linear-gradient(to_left,#0E1013_0%,#0E1013_45%,rgba(14,16,19,0.9)_50%,transparent_58%)]',
+        customScrimClass:
+          'bg-gradient-to-l from-[#0D0F12]/90 via-[#0D0F12]/55 to-transparent',
+        badgeClass: 'text-[#D4B483]',
+        titleClass: 'text-white',
+        subtitleClass: 'text-[#D1D5DB]',
+        controlsClass: 'bg-[#0D0F12]/60 text-white border-white/15',
       };
   }
 }
@@ -268,7 +296,7 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           onTouchCancel={handleTouchCancel}
-          className="relative w-full aspect-[2170/725] rounded-none sm:rounded-2xl lg:rounded-3xl overflow-hidden bg-[#0D0F12] border-b sm:border border-[#E5E1D8] dark:border-[#262B36] shadow-none sm:shadow-[0_10px_30px_-18px_rgba(17,19,24,0.28)] select-none touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] focus-visible:ring-offset-2"
+          className="relative w-full aspect-[16/9] sm:aspect-[2.55/1] rounded-none sm:rounded-2xl lg:rounded-3xl overflow-hidden bg-[#0D0F12] border-b sm:border border-[#E5E1D8] dark:border-[#262B36] shadow-none sm:shadow-[0_12px_32px_-18px_rgba(17,19,24,0.3)] select-none touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] focus-visible:ring-offset-2"
         >
           {/* LTR horizontal flex track prevents RTL scroll/transform inversions */}
           <div
@@ -302,14 +330,10 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
                     }
                     onNavigateTarget(slide.target, slide.targetProductId);
                   }}
-                  className={`relative w-full h-full shrink-0 overflow-hidden cursor-pointer ${style.rootBg}`}
+                  className={`relative w-full h-full shrink-0 overflow-hidden cursor-pointer flex items-center ${style.rootBg}`}
                 >
-                  {/* Full-Bleed Slide Photography */}
-                  <div
-                    className={`pointer-events-none absolute overflow-hidden ${
-                      hasCustomSlideImage ? 'inset-0 w-full h-full' : style.imgLayoutClass
-                    }`}
-                  >
+                  {/* Full-Bleed Split Photography */}
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden">
                     <img
                       src={imgSrc}
                       alt={slide.title}
@@ -325,17 +349,60 @@ export const DynamicBannerSlider: React.FC<DynamicBannerSliderProps> = ({
                     />
                   </div>
 
-                  {/* Subtle edge blend only when needed for default bundled assets */}
-                  {!hasCustomSlideImage && style.edgeMaskClass && (
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-0 ${style.edgeMaskClass}`}
-                    />
-                  )}
+                  {/* Seamless bridge fade between left photo & right minimal text area */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 ${
+                      hasCustomSlideImage ? style.customScrimClass : style.panelScrimClass
+                    }`}
+                  />
 
-                  {index === 0 && (
-                    <h1 className="sr-only">{slide.title}</h1>
-                  )}
+                  {/* Minimal Editorial Text & Single CTA (RTL right half) */}
+                  <div className="relative z-10 w-full px-4 sm:px-8 md:px-12 lg:px-14 pb-6 sm:pb-8 flex justify-start">
+                    <div className="w-[52%] sm:w-[46%] max-w-md space-y-1.5 sm:space-y-3">
+                      {slide.badgeText && (
+                        <div className={`text-[10px] sm:text-xs font-bold tracking-wide ${style.badgeClass}`}>
+                          {slide.badgeText}
+                        </div>
+                      )}
+
+                      {index === 0 ? (
+                        <h1 className={`text-[15px] sm:text-2xl md:text-3xl lg:text-[36px] font-extrabold leading-[1.3] tracking-tight ${style.titleClass}`}>
+                          {slide.title}
+                        </h1>
+                      ) : (
+                        <h2 className={`text-[15px] sm:text-2xl md:text-3xl lg:text-[36px] font-extrabold leading-[1.3] tracking-tight ${style.titleClass}`}>
+                          {slide.title}
+                        </h2>
+                      )}
+
+                      {slide.subtitle && (
+                        <p className={`hidden sm:block text-xs md:text-sm leading-relaxed ${style.subtitleClass}`}>
+                          {slide.subtitle}
+                        </p>
+                      )}
+
+                      {slide.ctaLabel && (
+                        <div className="pt-1 sm:pt-2">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (didSwipeRef.current) {
+                                didSwipeRef.current = false;
+                                return;
+                              }
+                              onNavigateTarget(slide.target, slide.targetProductId);
+                            }}
+                            className="h-8 sm:h-10 md:h-11 px-3 sm:px-5 rounded-lg sm:rounded-xl bg-[#EAB308] hover:bg-[#CA8A04] active:scale-[0.98] text-[#111318] text-[11px] sm:text-xs md:text-sm font-extrabold transition-all inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer"
+                          >
+                            <span>{slide.ctaLabel}</span>
+                            <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2.2} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
 
                   {onImportImage && (
                     <ImageQuickActions

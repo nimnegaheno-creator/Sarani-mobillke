@@ -4,6 +4,8 @@ import { Product } from '../data/storeData';
 import { BUNDLED_IMAGES } from '../utils/bundledAssets';
 import { formatToman, toPersianDigits } from '../utils/formatters';
 import { EditableText } from './InlineTextEditor';
+import { ImageQuickActions } from './ImageQuickActions';
+import { buildBannerImagePrompt } from '../utils/imagePrompts';
 
 interface BundleDefinition {
   id: string;
@@ -71,13 +73,21 @@ const BUNDLE_DEFINITIONS: BundleDefinition[] = [
 
 interface BundlesSectionProps {
   products: Product[];
+  customImages?: Record<string, string>;
   onAddBundleToCart: (items: Product[], bundleTitle: string) => void;
   onQuickView: (product: Product) => void;
+  onImportImage?: (key: string, label: string, maxDimension?: number) => void;
+  onCopyName?: (text: string) => void;
+  onResetImage?: (key: string, label: string) => void;
 }
 
 export const BundlesSection: React.FC<BundlesSectionProps> = ({
   products,
+  customImages = {},
   onAddBundleToCart,
+  onImportImage,
+  onCopyName,
+  onResetImage,
 }) => {
   const productMap = new Map(products.map((p) => [p.id, p]));
 
@@ -128,7 +138,7 @@ export const BundlesSection: React.FC<BundlesSectionProps> = ({
               >
                 <div className="relative aspect-[4/3] bg-[#F7F6F2] dark:bg-[#0D0F12] overflow-hidden">
                   <img
-                    src={bundle.image}
+                    src={customImages[bundle.id] ?? bundle.image}
                     alt={bundle.imageAlt}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
@@ -136,6 +146,29 @@ export const BundlesSection: React.FC<BundlesSectionProps> = ({
                   <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[#1E6B52] text-white text-[11px] font-extrabold tabular-nums">
                     {toPersianDigits(bundle.discountPercent)}٪ صرفه‌جویی
                   </div>
+                  {onImportImage && (
+                    <ImageQuickActions
+                      copyText={`PANATEL Bundle ${bundle.title}`}
+                      promptText={buildBannerImagePrompt({
+                        key: bundle.id,
+                        title: bundle.title,
+                        englishName: bundle.title,
+                        specKind: 'showroom',
+                      })}
+                      itemLabel={`پکیج «${bundle.title}»`}
+                      onImport={() => onImportImage(bundle.id, `پکیج «${bundle.title}»`, 1200)}
+                      onCopied={onCopyName}
+                      hasCustomImage={Boolean(customImages[bundle.id])}
+                      onReset={
+                        onResetImage
+                          ? () => onResetImage(bundle.id, `پکیج «${bundle.title}»`)
+                          : undefined
+                      }
+                      positionClass="top-3 left-3"
+                      compact
+                      specKind="showroom"
+                    />
+                  )}
                 </div>
 
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">

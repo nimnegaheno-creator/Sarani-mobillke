@@ -119,7 +119,7 @@ export function buildProductImagePrompt(
     `Commercial e-commerce studio product photography of ${brandPrefix}${subjectName} (${conditionNote})`,
     `Camera & View: ${viewAngle}`,
     'Dimensions & Aspect Ratio: exact 1:1 square format (1000×1000 pixels, sRGB)',
-    'Scale & Safe-Zone Margins: keep the entire product strictly inside the central safe box filling only 58%–62% of the canvas (max 600×600 px, centered horizontally and shifted slightly down to vertical center ~52%). Reserve pure empty margins around the product: AT LEAST 22% (220 px) empty space at the TOP, 18% (180 px) empty space on the LEFT, 18% (180 px) empty space on the RIGHT, and 16% (160 px) empty space at the BOTTOM — zero cropping. Keep all four corners completely empty pure white (#FFFFFF), especially top-right (280×120 px reserved for discount badge), top-left (160×160 px reserved for wishlist heart icon), and bottom-left (140 px reserved for quick-action buttons) so no UI icon or badge ever overlaps the product',
+    'Composition & Framing: photograph the product centered neatly with wide, generous empty pure white breathing room on all four sides — slightly more empty white space above the product and clean open white corners all around — zero cropping and zero printed guides, labels, measurements, or percentage marks anywhere in the image',
     `Backdrop & Lighting: ${backdropTone}, crisp diffused overhead softbox lighting, soft subtle contact shadow strictly confined beneath the product inside the central safe box, ${UNIFIED_BRAND_STYLE}`,
     `Layout & Style: ${RTL_MINIMAL_STANDARD}.`,
   ].join('. ');

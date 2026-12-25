@@ -358,7 +358,7 @@ export const PRODUCTS: Product[] = [
     },
     description: 'آیفون ۱۶ پرو با بدنه تیتانیومی و نمایشگر ProMotion. برای استعلام قیمت و موجودی روز با فروشگاه هماهنگ کنید.',
     visualKind: 'iphone',
-    imageUrl: BUNDLED_IMAGES.heroFlagship,
+    imageUrl: BUNDLED_IMAGES.prodIphone16Pro,
     featured: true,
   },
   {
@@ -562,7 +562,7 @@ export const PRODUCTS: Product[] = [
     },
     description: 'پارتی‌باکس پرقدرت NDR مناسب مهمانی‌ها، فضاهای باز و مراسم‌ها با بیس کوبنده و میکروفون بی‌سیم همراه.',
     visualKind: 'partybox',
-    imageUrl: BUNDLED_IMAGES.partyboxSpeaker,
+    imageUrl: BUNDLED_IMAGES.prodNdrPartybox,
     featured: true,
   },
   {
@@ -703,7 +703,7 @@ export const PRODUCTS: Product[] = [
     specs: ['صدای Pure Bass اختصاصی JBL', 'تا ۵۰ ساعت شارژدهی مداوم', 'طراحی تاشو و بالشتک‌های نرم'],
     description: 'هدفون روگوشی سبک و باکیفیت با بیس قدرتمند و اتصال همزمان به دو دستگاه از طریق بلوتوث ۵.۳.',
     visualKind: 'over-ear-headphones',
-    imageUrl: BUNDLED_IMAGES.jblHeadphones,
+    imageUrl: BUNDLED_IMAGES.prodJblHeadphones,
     featured: true,
   },
   {
@@ -809,7 +809,7 @@ export const PRODUCTS: Product[] = [
     description: 'قاب مگ‌سیف با حلقه مغناطیسی استاندارد برای اتصال محکم پاوربانک و استند شارژ بی‌سیم.',
     visualKind: 'magsafe-case',
     compatiblePhoneBrand: 'iphone',
-    imageUrl: BUNDLED_IMAGES.casesChargers,
+    imageUrl: BUNDLED_IMAGES.prodIphoneMagsafeCase,
   },
   {
     id: 'xiaomi-silicone-shield-case',
@@ -896,7 +896,7 @@ export const PRODUCTS: Product[] = [
     specs: ['فناوری Super Fast Charging 2.0', 'خروجی ۴۵ وات استاندارد PD', 'محافظت هوشمند در برابر نوسان برق'],
     description: 'آداپتور اصلی ۴۵ وات سامسونگ مناسب شارژ فوق‌سریع گوشی‌های پرچمدار و میان‌رده با ثبات ولتاژ بالا.',
     visualKind: 'fast-adapter',
-    imageUrl: BUNDLED_IMAGES.casesChargers,
+    imageUrl: BUNDLED_IMAGES.prodSamsung45wCharger,
     featured: true,
   },
   {
@@ -1000,7 +1000,7 @@ export const PRODUCTS: Product[] = [
     specs: ['سه طیف نوری آفتابی، مهتابی و ترکیبی', 'کنترل شدت نور ۱۰ مرحله‌ای', 'نگهدارنده چرخشی موبایل'],
     description: 'نورپردازی استاندارد برای تولید محتوا، ولاگ، عکاسی محصول و سالن‌های زیبایی با پایه محکم.',
     visualKind: 'ring-light',
-    imageUrl: BUNDLED_IMAGES.contentCreator,
+    imageUrl: BUNDLED_IMAGES.prodRingLightTripod,
     featured: true,
   },
   {

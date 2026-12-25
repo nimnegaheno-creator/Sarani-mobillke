@@ -24,7 +24,6 @@ import {
   Copy,
   Cpu,
   Download,
-  ImagePlus,
   ListOrdered,
   Minus,
   Package,
@@ -376,10 +375,8 @@ export const StoreManagementModal: React.FC<StoreManagementModalProps> = ({
   repairTickets,
   repairParts = DEFAULT_REPAIR_PARTS,
   storeSettings = DEFAULT_STORE_SETTINGS,
-  customImageCount,
   productOverrides,
   onClose,
-  onOpenImageManager,
   onUpdateProductOverride,
   onBulkAdjustPrices,
   onResetProductOverride,
@@ -621,23 +618,6 @@ export const StoreManagementModal: React.FC<StoreManagementModalProps> = ({
             >
               <PackagePlus className="w-4 h-4" />
               <span>افزودن محصول جدید</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onOpenImageManager();
-              }}
-              className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-[#2563EB] dark:hover:border-blue-400 text-xs font-bold text-[#0F172A] dark:text-slate-100 transition-colors flex items-center gap-1.5"
-            >
-              <ImagePlus className="w-4 h-4 text-[#2563EB] dark:text-blue-400" />
-              <span className="hidden sm:inline">مدیریت تصاویر</span>
-              {customImageCount > 0 && (
-                <span className="min-w-5 h-5 px-1 rounded-md bg-[#2563EB] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
-                  {toPersianDigits(customImageCount)}
-                </span>
-              )}
             </button>
 
             <button

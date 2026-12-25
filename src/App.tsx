@@ -93,7 +93,6 @@ import {
   useSiteContent,
 } from './components/InlineTextEditor';
 import {
-  MediaImportModeBar,
   MediaImportProvider,
 } from './components/MediaImportContext';
 import {
@@ -1319,7 +1318,7 @@ function StoreApp() {
               <section className="relative bg-[#0D0F12] text-[#F4F3EF] overflow-hidden border-b border-[#262B36]">
                 <div className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[58%] overflow-hidden">
                   <img
-                    src={BUNDLED_IMAGES.slideStairs}
+                    src={customImages['repair-page-banner'] ?? BUNDLED_IMAGES.slideStairs}
                     alt="تعمیرگاه تخصصی موبایل سارانی (پاناتل)"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-[18%_45%] opacity-75"
@@ -1479,8 +1478,12 @@ function StoreApp() {
 
               <BundlesSection
                 products={newProducts}
+                customImages={customImages}
                 onAddBundleToCart={handleAddBundleToCart}
                 onQuickView={(product) => setQuickViewProduct(product)}
+                onImportImage={handleTriggerImageImport}
+                onCopyName={handleCopyEnglishTitle}
+                onResetImage={handleResetImage}
               />
 
               {/* Compact Repair Center Entry Banner */}
@@ -1489,7 +1492,7 @@ function StoreApp() {
                   <div className="relative rounded-2xl sm:rounded-3xl bg-[#0D0F12] border border-[#262B36] overflow-hidden min-h-[210px] sm:min-h-[220px] flex items-center">
                     <div className="pointer-events-none absolute inset-y-0 left-0 w-full sm:w-[58%] overflow-hidden">
                       <img
-                        src={BUNDLED_IMAGES.slideStairs}
+                        src={customImages['repair-entry-banner'] ?? BUNDLED_IMAGES.slideStairs}
                         alt="تعمیرگاه تخصصی موبایل سارانی"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover object-[18%_45%] opacity-75"
@@ -1792,9 +1795,6 @@ function StoreApp() {
           </div>
         )}
         <InlineEditModeBar />
-        <MediaImportModeBar
-          liftForTray={(resolvedCompareItems.length > 0 && !isCompareOpen) || isEditMode}
-        />
         <WhatsAppFloat
           settings={storeSettings}
           onOpenAbout={() => setIsAboutOpen(true)}
